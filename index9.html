@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyInsight - Online Magazine</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; }
+        
+        header { background: #1a1a1a; color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        nav h1 { font-size: 1.8rem; }
+        nav ul { display: flex; list-style: none; }
+        nav li { margin-left: 2rem; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        
+        .hero { 
+            background: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=2070&q=80') no-repeat center/cover; 
+            height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; 
+            margin-top: 70px;
+        }
+        .hero-content { background: rgba(0,0,0,0.7); padding: 2rem; border-radius: 10px; max-width: 800px; }
+        .hero h2 { font-size: 3rem; margin-bottom: 1rem; }
+        
+        main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        section { margin-bottom: 4rem; }
+        h2 { color: #1a1a1a; margin-bottom: 1.5rem; font-size: 2rem; }
+        
+        .featured { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; margin-bottom: 3rem; }
+        .featured-main { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .featured-main img { width: 100%; height: 300px; object-fit: cover; }
+        .featured-main-content { padding: 1.5rem; }
+        .featured-main h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        
+        .featured-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+        .featured-side { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .featured-side img { width: 100%; height: 150px; object-fit: cover; }
+        .featured-side-content { padding: 1rem; }
+        
+        .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .topic-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .topic-card:hover { transform: translateY(-5px); }
+        .topic-card img { width: 100%; height: 180px; object-fit: cover; }
+        .topic-card-content { padding: 1.2rem; }
+        .topic-card h3 { margin-bottom: 0.5rem; }
+        .topic-meta { color: #666; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        
+        .subscription { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 3rem; border-radius: 15px; text-align: center; }
+        .subscription h2 { margin-bottom: 1rem; }
+        .subscription form { max-width: 400px; margin: 0 auto; }
+        .subscription input { width: 70%; padding: 1rem; border: none; border-radius: 25px 0 0 25px; font-size: 1rem; }
+        .subscription button { width: 30%; padding: 1rem; background: white; color: #667eea; border: none; border-radius: 0 25px 25px 0; font-size: 1rem; cursor: pointer; }
+        
+        footer { background: #1a1a1a; color: white; text-align: center; padding: 2rem; }
+        
+        @media (max-width: 768px) {
+            .featured { grid-template-columns: 1fr; }
+            nav ul { flex-direction: column; }
+            .hero h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>DailyInsight</h1>
+            <ul>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#subscribe">Subscribe</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Your Daily Source of Insight</h2>
+            <p>Technology, Business, Lifestyle, and World News - Curated for the Modern Reader</p>
+        </div>
+    </section>
+
+    <main>
+        <section id="featured" class="featured">
+            <article class="featured-main">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.-QI4hDeIlXW8sRH1wg58LwHaFI?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="AI Revolution">
+                <div class="featured-main-content">
+                    <h3>The AI Revolution: How Artificial Intelligence is Reshaping Our Future</h3>
+                    <p class="topic-meta">Technology | 6 hours ago | 2.4K Views</p>
+                    <p>From healthcare to transportation, AI is transforming industries worldwide. We explore the latest breakthroughs and what they mean for society.</p>
+                </div>
+            </article>
+            
+            <div class="featured-sidebar">
+                <article class="featured-side">
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/renault-1520532362.jpg?crop=1xw:1xh;center,top&resize=980:*" alt="Electric Cars">
+                    <div class="featured-side-content">
+                        <h4>Electric Vehicles Hit New Milestone</h4>
+                        <p class="topic-meta">Business | 4 hours ago</p>
+                    </div>
+                </article>
+                <article class="featured-side">
+                    <img src="https://online.usc.edu/wp-content/uploads/2023/07/best-remote-jobs-2023-work-from-home-careers.jpg" alt="Remote Work">
+                    <div class="featured-side-content">
+                        <h4>The Future of Remote Work in 2026</h4>
+                        <p class="topic-meta">Lifestyle | 2 hours ago</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="topics">
+            <h2>Latest Articles</h2>
+            <div class="topics">
+                <article class="topic-card">
+                    <img src="https://businesswest.com/wp-content/uploads/2023/02/CyberArt.jpg" alt="Cybersecurity">
+                    <div class="topic-card-content">
+                        <h3>2025 Cybersecurity Threats You Need to Know</h3>
+                        <p class="topic-meta">Technology | 1 hour ago | 1.8K Views</p>
+                        <p>Experts warn of rising AI-powered attacks. Here's how to protect yourself and your business.</p>
+                    </div>
+                </article>
+                
+                <article class="topic-card">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.O5cEtgDkT3xm-wM9GwxKigHaFQ?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sustainable Fashion">
+                    <div class="topic-card-content">
+                        <h3>Sustainable Fashion: The Brands Leading the Change</h3>
+                        <p class="topic-meta">Lifestyle | 3 hours ago | 987 Views</p>
+                        <p>Meet the innovators creating eco-friendly clothing without compromising style.</p>
+                    </div>
+                </article>
+                
+                <article class="topic-card">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.DxSgMmATXNaomdOugqF2sAHaEO?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Space Tourism">
+                    <div class="topic-card-content">
+                        <h3>Space Tourism Boom: Who Can Afford to Go?</h3>
+                        <p class="topic-meta">Science | 5 hours ago | 3.2K Views</p>
+                        <p>Private spaceflight prices are dropping. We break down the costs and what's included.</p>
+                    </div>
+                </article>
+                
+                <article class="topic-card">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.LsYipoyp9ugdHZNcNy3cOAHaHa?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Crypto Market">
+                    <div class="topic-card-content">
+                        <h3>Cryptocurrency Market Recovers: What's Next?</h3>
+                        <p class="topic-meta">Finance | 7 hours ago | 4.1K Views</p>
+                        <p>Bitcoin surges 15% this week. Analysts predict the next big moves.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="subscribe" class="subscription">
+            <h2>Never Miss an Article</h2>
+            <p>Subscribe to DailyInsight for exclusive content, weekly newsletters, and early access to our premium stories.</p>
+            <form onsubmit="event.preventDefault(); alert('Thank you for subscribing! Check your email.');">
+                <div>
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe Free</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 DailyInsight Magazine. All rights reserved. | Contact: editor@dailyinsight.com</p>
+    </footer>
+</body>
+</html>
